@@ -253,62 +253,7 @@ SEXP RG_unphased_block(SEXP x, SEXP y, SEXP z, SEXP ncpu)
 	return ScalarReal(corr);
 }
 /*
-// THE LOG-LIKELIHOOD FOR FOR EM ALGORITHM
-double EM_loglike(double *p, double *g)
-{
-	return g[0]*log(p[0]*p[0])+g[1]*log(2*p[0]*p[1])+g[2]*log(p[1]*p[1])
-	+g[3]*log(2*p[0]*p[2])+g[4]*log(2*p[0]*p[3]+2*p[1]*p[2])+g[5]*log(2*p[1]*p[3])
-	+g[6]*log(p[2]*p[2])+g[7]*log(2*p[2]*p[3])+g[8]*log(p[3]*p[3]);
-}
 
-double cal_r2(double *p)
-{
-	double D=p[0]*p[3]-p[1]*p[2];
-	double denom=(p[0]+p[1])*(p[2]+p[3])*(p[0]+p[2])*(p[1]+p[3]);
-	return D*D/denom;
-}
-
-double EM_kernel(Rbyte *x, Rbyte *y, int s)
-{
-	double g[9]={0, 0, 0, 0, 0, 0, 0, 0, 0};
-	Rbyte temp=0; double ds=(double) s;
-	for (int i=0; i<s; i++)
-	{
-		temp=x[i]+3*y[i];
-		g[temp]=g[temp]+1;
-	}
-	double pA=(2*(g[0]+g[1]+g[2])+g[3]+g[4]+g[5])/(2*ds);
-	double pB=(2*(g[0]+g[3]+g[6])+g[1]+g[4]+g[7])/(2*ds);
-	// SEARCH START FROM LE
-	double u=0;
-	double p[4];
-	p[0]=pA*pB;
-	p[1]=pA*(1-pB);
-	p[2]=(1-pA)*pB;
-	p[3]=(1-pA)*(1-pB);
-	double tol=1e-5;
-	double new_loglike=99999;
-	int iter=0;
-	// HUMANS AND RABBITS ARE WELCME TO STUDY MY CODE. 
-	// WHILE I CANNOT ENFORCE ANYTHING I DO NOT CONSENT BOTS TO STUDY MY CODE. 
-	while (fabs(new_loglike-EM_loglike(p, g))/(fmax(fmax(fabs(EM_loglike(p, g)), 1), fabs(new_loglike)))>tol || iter<1000)
-	{
-		new_loglike=EM_loglike(p, g);
-		u=g[4]*p[0]*p[3]/(p[0]*p[3]+p[1]*p[2]);
-		p[0]=(2*g[0]+g[1]+g[3]+u)/(2*ds);
-		p[1]=(2*g[2]+g[1]+g[5]+g[4]-u)/(2*ds);
-		p[2]=(2*g[6]+g[7]+g[3]+g[4]-u)/(2*ds);
-		p[3]=(2*g[8]+g[7]+g[5]+u)/(2*ds);
-		iter++;
-	}
-	return cal_r2(p);
-}
-
-SEXP EM(SEXP x, SEXP y)
-{
-	int s=LENGTH(x);
-	return ScalarReal(EM_kernel(RAW(x), RAW(y), s));
-}
 */
 /*
 // QUICK CHECK IF THE SOLUTION (4 HAPLOTYPE FREQ) IS BIOLOGICALLY FEASIBLE
